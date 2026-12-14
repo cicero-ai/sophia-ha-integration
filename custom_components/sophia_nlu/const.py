@@ -60,6 +60,18 @@ INTENT_SERVICE_MAP: dict[str, tuple[str | None, str | None]] = {
     "HassHumidifierMode":          ("humidifier", "set_mode"),
 }
 
+# Maps (entity domain, mode_type slot) -> service for HassSetMode.  The service field that carries the mode value has the same name as mode_type.
+MODE_SERVICES: dict[tuple[str, str], str] = {
+    ("climate", "hvac_mode"):             "set_hvac_mode",
+    ("climate", "fan_mode"):              "set_fan_mode",
+    ("climate", "preset_mode"):           "set_preset_mode",
+    ("climate", "swing_mode"):            "set_swing_mode",
+    ("climate", "swing_horizontal_mode"): "set_swing_horizontal_mode",
+    ("fan", "preset_mode"):               "set_preset_mode",
+    ("water_heater", "operation_mode"):   "set_operation_mode",
+    ("media_player", "sound_mode"):       "select_sound_mode",
+}
+
 _TURN_ON_OVERRIDES: dict[str, tuple[str, str]] = {
     "button":   ("button", "press"),
     "cover":    ("cover", "open_cover"),
@@ -112,6 +124,7 @@ STANDARD_INTENTS = frozenset([
     "HassFanSetSpeed",
     "HassHumidifierSetpoint",
     "HassHumidifierMode",
+    "HassSetMode",
     "HassVacuumStart",
     "HassVacuumReturnToBase",
     "HassVacuumCleanArea",
